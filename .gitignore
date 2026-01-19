@@ -1,0 +1,36 @@
+# Configuration files with sensitive data
+config.php
+
+# Database connection files
+db_connect.php
+
+# Uploaded member photos
+uploads/
+*.jpg
+*.jpeg
+*.png
+*.gif
+
+# Editor and IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS specific files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Backup files
+*.bak
+*.backup
+*.old

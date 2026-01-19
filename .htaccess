@@ -1,0 +1,31 @@
+# Force HTTPS (Secure Connection)
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Prevent directory listing
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "^(config|db_connect|auth_check|payment_helper|database_).*\.(php|sql)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Block suspicious user agents
+RewriteCond %{HTTP_USER_AGENT} ^$ [OR]
+RewriteCond %{HTTP_USER_AGENT} ^(-|Indy|Blaiz|Java|libwww-perl|Python) [NC,OR]
+RewriteCond %{HTTP_USER_AGENT} ^(Wget|curl) [NC]
+RewriteRule .* - [F,L]
+
+# Disable PHP execution in upload directories (if any)
+<Directory "uploads">
+    php_flag engine off
+</Directory>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
