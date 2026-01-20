@@ -1,6 +1,8 @@
 # Gym Fees Management System
 
 A web-based gym membership and fee management system built with PHP and MySQL.
+https://jzlogics.com/Gym
+
 
 ## Features
 
